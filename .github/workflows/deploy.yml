@@ -29,13 +29,16 @@ jobs:
             mkdir -p "$HOME/.local/share/godot/export_templates"
             cp -rn /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/" || true
           fi
+          echo "HOME=$HOME"
+          ls -la /root/.local/share/godot/export_templates/4.3.stable 2>&1 || true
+          ls -la "$HOME/.local/share/godot/export_templates/4.3.stable" 2>&1 || true
           mkdir -p build/web
 
       - name: Import project resources
         run: godot --headless --path . --import
 
       - name: Export Web (single-threaded GL Compatibility)
-        run: godot --headless --path . --export-release "Web" build/web/index.html
+        run: godot --headless --verbose --path . --export-release "Web" build/web/index.html
 
       - name: Verify build output
         run: |
