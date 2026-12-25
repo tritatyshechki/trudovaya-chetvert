@@ -1,0 +1,185 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/location_builder.gd" id="2_loc"]
+[ext_resource type="Script" path="res://scripts/water_bucket.gd" id="3_bucket"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="5_gm"]
+[ext_resource type="Script" path="res://scripts/shop_manager.gd" id="6_shop"]
+[ext_resource type="Script" path="res://scripts/audio_synth.gd" id="7_audio"]
+[ext_resource type="Script" path="res://scripts/start_screen.gd" id="8_start"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_hud"]
+[ext_resource type="Script" path="res://scripts/touch_ui.gd" id="10_touch"]
+[ext_resource type="Script" path="res://scripts/journal_ui.gd" id="11_journal"]
+[ext_resource type="Script" path="res://scripts/shop_ui.gd" id="12_shopui"]
+[ext_resource type="Script" path="res://scripts/settings_ui.gd" id="13_settings"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.22, 0.24, 0.26, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.58, 0.62, 0.68, 1)
+ambient_light_energy = 0.85
+fog_enabled = true
+fog_light_color = Color(0.48, 0.5, 0.52, 1)
+fog_density = 0.012
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_table"]
+size = Vector3(2.2, 0.14, 1.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
+albedo_color = Color(0.52, 0.36, 0.21, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_table"]
+material = SubResource("StandardMaterial3D_table")
+size = Vector3(2.2, 0.14, 1.15)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bucket"]
+height = 0.58
+radius = 0.34
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bucket"]
+albedo_color = Color(0.28, 0.33, 0.36, 1)
+metallic = 0.6
+roughness = 0.38
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bucket"]
+material = SubResource("StandardMaterial3D_bucket")
+top_radius = 0.34
+bottom_radius = 0.26
+height = 0.56
+radial_segments = 14
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819, -0.405, 0.41, 0, 0.71, 0.704, -0.574, -0.577, 0.582, 3, 6, 4)
+light_energy = 1.05
+shadow_enabled = true
+
+[node name="DeskLamp" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.6)
+light_color = Color(1, 0.89, 0.7, 1)
+light_energy = 2.8
+omni_range = 7.5
+shadow_enabled = false
+
+[node name="LocationBuilder" type="Node3D" parent="."]
+script = ExtResource("2_loc")
+
+[node name="Table" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.65)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table"]
+shape = SubResource("BoxShape3D_table")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Table"]
+mesh = SubResource("BoxMesh_table")
+
+[node name="Bucket" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 0.3, -0.62)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("3_bucket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bucket"]
+shape = SubResource("CylinderShape3D_bucket")
+
+[node name="RimMesh" type="MeshInstance3D" parent="Bucket"]
+mesh = SubResource("CylinderMesh_bucket")
+
+[node name="IndicatorGreen" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -0.14, 0.42, 0.28)
+mesh = SubResource("CylinderMesh_bucket")
+
+[node name="IndicatorRed" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0.14, 0.42, 0.28)
+mesh = SubResource("CylinderMesh_bucket")
+
+[node name="PotatoPile" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.02, -0.75)
+
+[node name="SpawnMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.05)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.05)
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("5_gm")
+
+[node name="ShopManager" type="Node" parent="."]
+script = ExtResource("6_shop")
+
+[node name="AudioSynth" type="Node" parent="."]
+script = ExtResource("7_audio")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StartScreen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_start")
+
+[node name="HUD" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_hud")
+
+[node name="TouchUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_touch")
+
+[node name="JournalUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_journal")
+
+[node name="ShopUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_shopui")
+
+[node name="SettingsUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_settings")

@@ -1,0 +1,10 @@
+# Godot 4 generated folders
+.godot/
+.import/
+build/
+*.tmp
+*.translation
+*.log
+.DS_Store
+Thumbs.db
+# Keep export_presets.cfg tracked for GitHub Actions CI!

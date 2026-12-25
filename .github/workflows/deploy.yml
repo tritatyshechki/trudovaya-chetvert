@@ -1,0 +1,62 @@
+name: Build & Deploy Web (Godot 4.3)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Godot 4.3 export templates are visible
+        run: |
+          if [ "$HOME" != "/root" ] && [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
+            mkdir -p "$HOME/.local/share/godot/export_templates"
+            cp -rn /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/" || true
+          fi
+          mkdir -p build/web
+
+      - name: Import project resources
+        run: godot --headless --path . --import
+
+      - name: Export Web (single-threaded GL Compatibility)
+        run: godot --headless --path . --export-release "Web" build/web/index.html
+
+      - name: Verify build output
+        run: |
+          ls -la build/web/
+          test -f build/web/index.html
+          test -f build/web/index.js
+          test -f build/web/index.wasm
+          test -f build/web/index.pck
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

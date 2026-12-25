@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="22" fill="#231f1b"/>
+  <rect x="8" y="8" width="112" height="112" rx="16" fill="#2f2922" stroke="#d9a441" stroke-width="4"/>
+  <!-- Potato -->
+  <ellipse cx="62" cy="68" rx="34" ry="26" transform="rotate(-16 62 68)" fill="#b08046" stroke="#5b3d1e" stroke-width="4"/>
+  <!-- Peeled patch -->
+  <path d="M 38 66 Q 55 44 82 52 Q 70 64 56 76 Z" fill="#f3d26b"/>
+  <!-- Potato eyes -->
+  <circle cx="75" cy="76" r="2.6" fill="#5b3d1e"/>
+  <circle cx="54" cy="81" r="2.2" fill="#5b3d1e"/>
+  <circle cx="84" cy="64" r="2.0" fill="#5b3d1e"/>
+  <!-- Peeler / knife blade -->
+  <path d="M 60 54 L 98 22 L 104 28 L 68 60 Z" fill="#cfd6dc" stroke="#3c444c" stroke-width="2.5"/>
+  <path d="M 98 22 L 114 10 L 120 16 L 104 28 Z" fill="#9c2f24" stroke="#4f1712" stroke-width="2"/>
+  <!-- School badge star -->
+  <polygon points="28,26 31,34 40,34 33,39 36,47 28,42 20,47 23,39 16,34 25,34" fill="#d9a441"/>
+</svg>
